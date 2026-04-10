@@ -1,0 +1,564 @@
+// 主题色 - 经典蓝
+$primary-color: #3B82F6;
+$primary-light: #60A5FA;
+$primary-dark: #2563EB;
+
+// 语义色
+$success-color: #10B981;
+$warning-color: #F59E0B;
+$danger-color: #EF4444;
+$info-color: #6B7280;
+
+// 文字色
+$text-primary: #1F2937;
+$text-secondary: #6B7280;
+$text-placeholder: #9CA3AF;
+
+// 边框和背景
+$border-color: #E5E7EB;
+$bg-color: #F9FAFB;
+$card-bg: #FFFFFF;
+
+// Element Plus 主题覆盖
+:root {
+  --el-color-primary: #{$primary-color};
+  --el-color-primary-light-3: #{$primary-light};
+  --el-color-primary-light-5: #93C5FD;
+  --el-color-primary-light-7: #BFDBFE;
+  --el-color-primary-light-9: #DBEAFE;
+  --el-color-primary-dark-2: #{$primary-dark};
+  --el-color-success: #{$success-color};
+  --el-color-warning: #{$warning-color};
+  --el-color-danger: #{$danger-color};
+  --el-color-info: #{$info-color};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  // 始终显示滚动条，防止弹框出现时抖动
+  overflow-y: scroll;
+  // 使用 scrollbar-gutter 确保滚动条区域始终保留
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: $text-primary;
+  background-color: $bg-color;
+  margin: 0;
+  // 防止 body 宽度变化
+  width: 100%;
+  min-height: 100vh;
+}
+
+// 防止弹框打开时页面抖动 - 覆盖 Element Plus 的锁定滚动行为
+html.el-popup-parent--hidden {
+  overflow-y: scroll !important;
+  padding-right: 0 !important;
+  width: auto !important;
+  scrollbar-gutter: stable !important;
+}
+
+body.el-popup-parent--hidden {
+  overflow: visible !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  position: static !important;
+}
+
+// 确保遮罩层不影响布局
+.el-overlay {
+  overflow: hidden;
+}
+
+// 全局滚动条
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+  
+  &:hover {
+    background: #a8a8a8;
+  }
+}
+
+// 卡片通用样式
+.card {
+  background: $card-bg;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+}
+
+// 页面标题
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: $text-primary;
+    margin: 0;
+  }
+}
+
+// 搜索表单
+.search-form {
+  background: $card-bg;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+// 表格卡片
+.table-card {
+  background: $card-bg;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  
+  .el-table {
+    width: 100%;
+    --el-table-border-color: #{$border-color};
+    --el-table-header-bg-color: #F9FAFB;
+    
+    th.el-table__cell {
+      font-weight: 600;
+      color: $text-secondary;
+    }
+    
+    // 操作栏按钮布局 - 一排显示，垂直居中，左对齐
+    .el-table__cell .cell {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+  }
+}
+
+// 分页
+.pagination-wrap {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: flex-end;
+  background: $card-bg;
+}
+
+// 状态标签
+.status-tag {
+  &.success {
+    background: #D1FAE5;
+    color: #059669;
+  }
+  
+  &.warning {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+  
+  &.danger {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+  
+  &.info {
+    background: #E5E7EB;
+    color: #6B7280;
+  }
+}
+
+// 统计卡片
+.stat-card {
+  background: $card-bg;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #fff;
+    
+    &.purple { background: linear-gradient(135deg, $primary-color, $primary-dark); }
+    &.green { background: linear-gradient(135deg, #10B981, #059669); }
+    &.blue { background: linear-gradient(135deg, #3B82F6, #2563EB); }
+    &.orange { background: linear-gradient(135deg, #F59E0B, #D97706); }
+  }
+  
+  .stat-content {
+    flex: 1;
+    margin-left: 16px;
+    
+    .stat-title {
+      font-size: 14px;
+      color: $text-secondary;
+      margin-bottom: 4px;
+    }
+    
+    .stat-value {
+      font-size: 24px;
+      font-weight: 600;
+      color: $text-primary;
+    }
+  }
+}
+
+// 表单对话框
+.form-dialog {
+  .el-dialog__header {
+    margin-right: 0;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  .el-dialog__body {
+    padding: 24px;
+  }
+  
+  .el-form-item__label {
+    font-weight: 500;
+  }
+}
+
+// 全局弹框样式优化
+.el-dialog {
+  .el-dialog__header {
+    padding: 20px 24px 16px;
+    margin-right: 0;
+  }
+  
+  .el-dialog__body {
+    padding: 20px 24px;
+  }
+  
+  .el-dialog__footer {
+    padding: 16px 24px 20px;
+  }
+}
+
+// 下拉框最小宽度
+.el-select {
+  min-width: 120px;
+}
+
+// 搜索表单内下拉框和输入框
+.search-form {
+  .el-select {
+    min-width: 150px;
+  }
+  
+  // 修复带清空按钮的输入框宽度变化问题
+  .el-input {
+    width: 200px;
+  }
+}
+
+// 响应式布局
+@media screen and (max-width: 768px) {
+  .search-form {
+    .el-form--inline .el-form-item {
+      margin-right: 12px;
+      margin-bottom: 12px;
+    }
+  }
+  
+  .page-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    
+    h2 {
+      width: 100%;
+      margin-bottom: 8px;
+    }
+  }
+  
+  // 统计卡片响应式间距
+  .stat-card {
+    margin-bottom: 12px;
+  }
+  
+  // 表格卡片响应式
+  .table-card {
+    .el-table {
+      font-size: 13px;
+    }
+  }
+  
+  // 卡片响应式
+  .card {
+    margin-bottom: 12px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .page-header {
+    h2 {
+      font-size: 18px;
+    }
+  }
+  
+  .search-form {
+    padding: 16px;
+    
+    .el-form--inline .el-form-item {
+      width: 100%;
+      margin-right: 0;
+    }
+  }
+}
+
+// 图片上传
+.image-uploader {
+  .el-upload {
+    border: 2px dashed $border-color;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    
+    &:hover {
+      border-color: $primary-color;
+    }
+  }
+  
+  .upload-icon {
+    font-size: 28px;
+    color: #8c939d;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .uploaded-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+  }
+}
+
+// 空状态
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  
+  .empty-icon {
+    font-size: 64px;
+    color: #E5E7EB;
+    margin-bottom: 16px;
+  }
+  
+  .empty-text {
+    color: $text-secondary;
+    font-size: 14px;
+  }
+}
+
+// 按钮全局优化
+.el-button {
+  transition: all 0.2s ease;
+  
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+// 主要按钮
+.el-button--primary {
+  background: linear-gradient(135deg, $primary-color, $primary-dark) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, $primary-light, $primary-color) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    transform: translateY(-1px);
+  }
+}
+
+// 成功按钮
+.el-button--success {
+  background: linear-gradient(135deg, #10B981, #059669) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, #34D399, #10B981) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    transform: translateY(-1px);
+  }
+}
+
+// 警告按钮
+.el-button--warning {
+  background: linear-gradient(135deg, #F59E0B, #D97706) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, #FBBF24, #F59E0B) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    transform: translateY(-1px);
+  }
+}
+
+// 危险按钮
+.el-button--danger {
+  background: linear-gradient(135deg, #EF4444, #DC2626) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, #F87171, #EF4444) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    transform: translateY(-1px);
+  }
+}
+
+// 信息按钮
+.el-button--info {
+  background: linear-gradient(135deg, #6B7280, #4B5563) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, #9CA3AF, #6B7280) !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.4);
+    transform: translateY(-1px);
+  }
+}
+
+// 默认按钮
+.el-button--default {
+  border: 1px solid $border-color;
+  
+  &:hover,
+  &:focus {
+    color: $primary-color !important;
+    border-color: $primary-color !important;
+    background-color: rgba(59, 130, 246, 0.06) !important;
+    transform: translateY(-1px);
+  }
+}
+
+// 文字按钮
+.el-button--text {
+  &:hover,
+  &:focus {
+    color: $primary-dark !important;
+    background-color: rgba(59, 130, 246, 0.08) !important;
+  }
+}
+
+// 链接按钮 - 表格操作栏优化
+.el-button.is-link {
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  font-weight: 500;
+  transition: all 0.2s ease !important;
+  
+  &:hover,
+  &:focus {
+    background-color: rgba(59, 130, 246, 0.1) !important;
+  }
+  
+  // 主要操作（编辑、详情等）
+  &.el-button--primary {
+    color: $primary-color !important;
+    
+    &:hover,
+    &:focus {
+      color: $primary-dark !important;
+      background-color: rgba(59, 130, 246, 0.12) !important;
+    }
+  }
+  
+  // 成功操作（确认、通过等）
+  &.el-button--success {
+    color: #10B981 !important;
+    
+    &:hover,
+    &:focus {
+      color: #059669 !important;
+      background-color: rgba(16, 185, 129, 0.12) !important;
+    }
+  }
+  
+  // 危险操作（删除、拒绝等）
+  &.el-button--danger {
+    color: #EF4444 !important;
+    
+    &:hover,
+    &:focus {
+      color: #DC2626 !important;
+      background-color: rgba(239, 68, 68, 0.12) !important;
+    }
+  }
+  
+  // 警告操作
+  &.el-button--warning {
+    color: #F59E0B !important;
+    
+    &:hover,
+    &:focus {
+      color: #D97706 !important;
+      background-color: rgba(245, 158, 11, 0.12) !important;
+    }
+  }
+  
+  // 信息操作
+  &.el-button--info {
+    color: #6B7280 !important;
+    
+    &:hover,
+    &:focus {
+      color: #4B5563 !important;
+      background-color: rgba(107, 114, 128, 0.12) !important;
+    }
+  }
+}
+
+// 表格操作列按钮间距优化
+.el-table .el-table__body-wrapper {
+  .el-button.is-link + .el-button.is-link,
+  .el-button.is-link + .el-popconfirm,
+  .el-popconfirm + .el-button.is-link,
+  .el-button.is-link + .el-dropdown {
+    margin-left: 4px;
+  }
+}

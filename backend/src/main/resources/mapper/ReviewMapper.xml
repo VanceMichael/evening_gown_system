@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dress.rental.mapper.ReviewMapper">
+
+    <resultMap id="ReviewResultMap" type="com.dress.rental.entity.Review">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="dressId" column="dress_id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="rating" column="rating"/>
+        <result property="content" column="content"/>
+        <result property="images" column="images"/>
+        <result property="status" column="status"/>
+        <result property="adminReply" column="admin_reply"/>
+        <result property="replyTime" column="reply_time"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="username" column="username"/>
+        <result property="userAvatar" column="user_avatar"/>
+        <result property="dressName" column="dress_name"/>
+    </resultMap>
+
+    <select id="selectReviewPage" resultMap="ReviewResultMap">
+        SELECT r.*, u.username, u.avatar as user_avatar, d.name as dress_name
+        FROM review r
+        LEFT JOIN sys_user u ON r.user_id = u.id
+        LEFT JOIN dress d ON r.dress_id = d.id
+        WHERE r.deleted = 0
+        <if test="dressId != null">
+            AND r.dress_id = #{dressId}
+        </if>
+        <if test="status != null">
+            AND r.status = #{status}
+        </if>
+        ORDER BY r.create_time DESC
+    </select>
+
+    <select id="selectDressReviews" resultMap="ReviewResultMap">
+        SELECT r.*, u.username, u.avatar as user_avatar
+        FROM review r
+        LEFT JOIN sys_user u ON r.user_id = u.id
+        WHERE r.deleted = 0 AND r.dress_id = #{dressId} AND r.status = 1
+        ORDER BY r.create_time DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dress.rental.mapper.CartItemMapper">
+
+    <resultMap id="CartItemResultMap" type="com.dress.rental.entity.CartItem">
+        <id property="id" column="id"/>
+        <result property="cartId" column="cart_id"/>
+        <result property="dressId" column="dress_id"/>
+        <result property="size" column="size"/>
+        <result property="quantity" column="quantity"/>
+        <result property="type" column="type"/>
+        <result property="rentalDays" column="rental_days"/>
+        <result property="selected" column="selected"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="dressName" column="dress_name"/>
+        <result property="dressImage" column="dress_image"/>
+        <result property="dressPrice" column="dress_price"/>
+        <result property="rentalPrice" column="rental_price"/>
+        <result property="stock" column="stock"/>
+    </resultMap>
+
+    <select id="selectCartItems" resultMap="CartItemResultMap">
+        SELECT ci.*, d.name as dress_name, d.main_image as dress_image,
+               d.price as dress_price, d.rental_price, d.stock
+        FROM cart_item ci
+        LEFT JOIN dress d ON ci.dress_id = d.id
+        WHERE ci.cart_id = #{cartId}
+        ORDER BY ci.create_time DESC
+    </select>
+
+</mapper>

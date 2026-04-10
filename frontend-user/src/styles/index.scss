@@ -1,0 +1,823 @@
+// ============================================
+// 礼服租赁网站 - 高端优雅主题
+// ============================================
+
+// 主题色 - 优雅玫瑰金/香槟色系（礼服专属）
+$primary-color: #B76E79;           // 玫瑰金
+$primary-light: #D4A5A5;           // 浅玫瑰金
+$primary-dark: #8B4A52;            // 深玫瑰金
+$accent-color: #C4A35A;            // 香槟金
+$accent-light: #E8D5A3;            // 浅香槟金
+
+// 语义色
+$success-color: #7D9D6B;           // 优雅绿
+$warning-color: #D4A35A;           // 香槟金
+$danger-color: #C75B5B;            // 优雅红
+$info-color: #8B8B8B;              // 优雅灰
+
+// 文字色
+$text-primary: #2D2D2D;            // 深炭灰
+$text-secondary: #6B6B6B;          // 中灰
+$text-placeholder: #A0A0A0;        // 浅灰
+
+// 边框和背景
+$border-color: #E8E0D8;            // 暖米色边框
+$bg-color: #FFFCF9;                // 温暖奶油色背景
+$card-bg: #FFFFFF;
+
+// 高端装饰色
+$gold-gradient: linear-gradient(135deg, #C4A35A, #E8D5A3);
+$rose-gradient: linear-gradient(135deg, #B76E79, #D4A5A5);
+$luxury-gradient: linear-gradient(135deg, #B76E79 0%, #C4A35A 50%, #D4A5A5 100%);
+
+// 优雅阴影
+$shadow-soft: 0 4px 20px rgba(183, 110, 121, 0.08);
+$shadow-medium: 0 8px 32px rgba(183, 110, 121, 0.12);
+$shadow-strong: 0 16px 48px rgba(183, 110, 121, 0.16);
+$shadow-gold: 0 4px 20px rgba(196, 163, 90, 0.15);
+
+:root {
+  --el-color-primary: #{$primary-color};
+  --el-color-primary-light-3: #{$primary-light};
+  --el-color-primary-light-5: #E2C4C4;
+  --el-color-primary-light-7: #F0DADA;
+  --el-color-primary-light-9: #F8EDED;
+  --el-color-primary-dark-2: #{$primary-dark};
+  --el-color-success: #{$success-color};
+  --el-color-warning: #{$warning-color};
+  --el-color-danger: #{$danger-color};
+  --el-color-info: #{$info-color};
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  // 始终显示滚动条，防止弹框出现时抖动
+  overflow-y: scroll;
+  // 使用 scrollbar-gutter 确保滚动条区域始终保留
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: 'Noto Serif SC', 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+  font-size: 14px;
+  color: $text-primary;
+  background-color: $bg-color;
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// 引入优雅字体
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+// 优雅的选中效果
+::selection {
+  background: rgba(183, 110, 121, 0.2);
+  color: $primary-dark;
+}
+
+// 防止弹框打开时页面抖动 - 覆盖 Element Plus 的锁定滚动行为
+html.el-popup-parent--hidden {
+  overflow-y: scroll !important;
+  padding-right: 0 !important;
+  width: auto !important;
+  scrollbar-gutter: stable !important;
+}
+
+body.el-popup-parent--hidden {
+  overflow: visible !important;
+  padding-right: 0 !important;
+  width: 100% !important;
+  position: static !important;
+}
+
+// 确保遮罩层不影响布局
+.el-overlay {
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F0EB;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, $primary-light, $primary-color);
+  border-radius: 4px;
+  &:hover {
+    background: linear-gradient(180deg, $primary-color, $primary-dark);
+  }
+}
+
+// 容器
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+// 优雅分隔线
+.elegant-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 40px 0;
+  
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, $border-color);
+  }
+  
+  &::after {
+    background: linear-gradient(to left, transparent, $border-color);
+  }
+  
+  .divider-icon {
+    color: $accent-color;
+    font-size: 16px;
+  }
+}
+
+// 卡片
+.card {
+  background: $card-bg;
+  border-radius: 16px;
+  box-shadow: $shadow-soft;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(232, 224, 216, 0.5);
+  
+  &:hover {
+    box-shadow: $shadow-medium;
+    transform: translateY(-4px);
+  }
+}
+
+// 商品卡片
+.dress-card {
+  cursor: pointer;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: $luxury-gradient;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 1;
+  }
+  
+  &:hover::before {
+    opacity: 1;
+  }
+  
+  .dress-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  &:hover .dress-image {
+    transform: scale(1.05);
+  }
+  
+  .dress-info {
+    padding: 20px;
+    background: linear-gradient(to bottom, #fff, #FFFCF9);
+    
+    .dress-name {
+      font-size: 16px;
+      font-weight: 500;
+      color: $text-primary;
+      margin-bottom: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      letter-spacing: 0.5px;
+    }
+    
+    .dress-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      
+      .price {
+        font-size: 20px;
+        font-weight: 600;
+        color: $primary-dark;
+        font-family: 'Playfair Display', serif;
+      }
+      
+      .rental-price {
+        font-size: 12px;
+        color: $accent-color;
+        padding: 2px 8px;
+        background: rgba(196, 163, 90, 0.1);
+        border-radius: 10px;
+      }
+    }
+    
+    .dress-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: $text-secondary;
+      
+      .rating {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: $accent-color;
+        
+        .el-icon {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+// 页面标题
+.page-title {
+  font-size: 28px;
+  font-weight: 500;
+  color: $text-primary;
+  margin-bottom: 32px;
+  letter-spacing: 2px;
+  position: relative;
+  display: inline-block;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: $luxury-gradient;
+  }
+}
+
+// 优雅标题组件
+.elegant-title {
+  text-align: center;
+  margin-bottom: 48px;
+  
+  .title-badge {
+    display: inline-block;
+    padding: 6px 20px;
+    background: rgba(183, 110, 121, 0.08);
+    border: 1px solid rgba(183, 110, 121, 0.2);
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: $primary-color;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  
+  h2 {
+    font-size: 32px;
+    font-weight: 400;
+    color: $text-primary;
+    margin: 0 0 12px;
+    letter-spacing: 4px;
+  }
+  
+  .title-desc {
+    color: $text-secondary;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  
+  .title-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    
+    .deco-line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, $border-color);
+      
+      &:last-child {
+        background: linear-gradient(to left, transparent, $border-color);
+      }
+    }
+    
+    .deco-diamond {
+      width: 8px;
+      height: 8px;
+      background: $accent-color;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+// 空状态
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  
+  .empty-icon {
+    font-size: 72px;
+    color: $border-color;
+    margin-bottom: 20px;
+  }
+  
+  .empty-text {
+    color: $text-secondary;
+    font-size: 15px;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+  
+  .el-button {
+    margin-top: 8px;
+  }
+}
+
+// 按钮
+.btn-primary {
+  background: $rose-gradient;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 1px;
+  box-shadow: $shadow-soft;
+  
+  &:hover {
+    background: linear-gradient(135deg, $primary-light, $primary-color);
+    transform: translateY(-2px);
+    box-shadow: $shadow-medium;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// 优雅按钮 - 金色边框
+.btn-elegant {
+  background: transparent;
+  color: $accent-color;
+  border: 1px solid $accent-color;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 2px;
+  
+  &:hover {
+    background: $accent-color;
+    color: #fff;
+    box-shadow: $shadow-gold;
+  }
+}
+
+// 弹框样式
+.el-dialog {
+  .el-dialog__header {
+    margin-right: 0;
+    padding-bottom: 16px;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  .el-dialog__body {
+    padding: 24px;
+  }
+}
+
+// 下拉框最小宽度
+.el-select {
+  min-width: 120px;
+}
+
+// 响应式布局
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 0 12px;
+  }
+  
+  .page-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  
+  .dress-card {
+    margin-bottom: 16px;
+    
+    .dress-info {
+      padding: 12px;
+      
+      .dress-name {
+        font-size: 14px;
+      }
+      
+      .dress-price .price {
+        font-size: 16px;
+      }
+    }
+  }
+  
+  .card {
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  
+  // 表单元素响应式间距
+  .el-form-item {
+    margin-bottom: 16px;
+  }
+  
+  // 按钮组响应式
+  .el-button + .el-button {
+    margin-left: 8px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .page-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  
+  .dress-card {
+    .dress-info {
+      padding: 10px;
+    }
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .el-dialog {
+    width: 90% !important;
+    margin: 5vh auto !important;
+  }
+}
+
+// 按钮全局优化
+.el-button {
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  
+  &:active {
+    transform: scale(0.97);
+  }
+  
+  // 确保按钮内图标与文字对齐
+  .el-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  // 圆形按钮样式
+  &.is-circle {
+    padding: 8px;
+    
+    .el-icon {
+      font-size: 14px;
+    }
+  }
+  
+  // 小尺寸按钮
+  &--small {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  
+  // 大尺寸按钮
+  &--large {
+    font-size: 15px;
+    padding: 12px 24px;
+  }
+}
+
+// 主要按钮
+.el-button--primary {
+  background: linear-gradient(135deg, $primary-color, $primary-dark) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(183, 110, 121, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, $primary-light, $primary-color) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(183, 110, 121, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled,
+  &.is-disabled {
+    background: linear-gradient(135deg, #E2C4C4, #F0DADA) !important;
+    color: #fff !important;
+    opacity: 0.7;
+  }
+}
+
+// 成功按钮
+.el-button--success {
+  background: linear-gradient(135deg, $success-color, darken($success-color, 10%)) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(125, 157, 107, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, lighten($success-color, 10%), $success-color) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(125, 157, 107, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled,
+  &.is-disabled {
+    background: linear-gradient(135deg, lighten($success-color, 20%), lighten($success-color, 30%)) !important;
+    color: #fff !important;
+    opacity: 0.7;
+  }
+}
+
+// 警告按钮（香槟金）
+.el-button--warning {
+  background: linear-gradient(135deg, $warning-color, darken($warning-color, 10%)) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(212, 163, 90, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, lighten($warning-color, 10%), $warning-color) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(212, 163, 90, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled,
+  &.is-disabled {
+    background: linear-gradient(135deg, lighten($warning-color, 20%), lighten($warning-color, 30%)) !important;
+    color: #fff !important;
+    opacity: 0.7;
+  }
+}
+
+// 危险按钮
+.el-button--danger {
+  background: linear-gradient(135deg, $danger-color, darken($danger-color, 10%)) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(199, 91, 91, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, lighten($danger-color, 10%), $danger-color) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(199, 91, 91, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled,
+  &.is-disabled {
+    background: linear-gradient(135deg, lighten($danger-color, 20%), lighten($danger-color, 30%)) !important;
+    color: #fff !important;
+    opacity: 0.7;
+  }
+}
+
+// 信息按钮
+.el-button--info {
+  background: linear-gradient(135deg, $info-color, darken($info-color, 15%)) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 8px rgba(139, 139, 139, 0.3);
+  
+  &:hover,
+  &:focus {
+    background: linear-gradient(135deg, lighten($info-color, 10%), $info-color) !important;
+    border: none !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(139, 139, 139, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled,
+  &.is-disabled {
+    background: linear-gradient(135deg, lighten($info-color, 25%), lighten($info-color, 35%)) !important;
+    color: #fff !important;
+    opacity: 0.7;
+  }
+}
+
+// 默认按钮
+.el-button--default {
+  border: 1px solid $border-color;
+  background-color: #fff !important;
+  color: $text-primary !important;
+  
+  &:hover,
+  &:focus {
+    color: $primary-color !important;
+    border-color: $primary-color !important;
+    background-color: rgba(183, 110, 121, 0.06) !important;
+    transform: translateY(-1px);
+  }
+  
+  &:disabled,
+  &.is-disabled {
+    color: $text-placeholder !important;
+    background-color: #FAF8F5 !important;
+    border-color: $border-color !important;
+  }
+}
+
+// 文字按钮
+.el-button--text {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: $primary-color !important;
+  
+  &:hover,
+  &:focus {
+    color: $primary-dark !important;
+    background-color: rgba(183, 110, 121, 0.08) !important;
+  }
+}
+
+// 朴素按钮 (plain)
+.el-button.is-plain {
+  &.el-button--primary {
+    background: rgba(183, 110, 121, 0.1) !important;
+    color: $primary-color !important;
+    border: 1px solid $primary-color !important;
+    box-shadow: none !important;
+    
+    &:hover,
+    &:focus {
+      background: $primary-color !important;
+      color: #fff !important;
+    }
+  }
+  
+  &.el-button--success {
+    background: rgba(125, 157, 107, 0.1) !important;
+    color: $success-color !important;
+    border: 1px solid $success-color !important;
+    box-shadow: none !important;
+    
+    &:hover,
+    &:focus {
+      background: $success-color !important;
+      color: #fff !important;
+    }
+  }
+  
+  &.el-button--warning {
+    background: rgba(212, 163, 90, 0.1) !important;
+    color: $warning-color !important;
+    border: 1px solid $warning-color !important;
+    box-shadow: none !important;
+    
+    &:hover,
+    &:focus {
+      background: $warning-color !important;
+      color: #fff !important;
+    }
+  }
+  
+  &.el-button--danger {
+    background: rgba(199, 91, 91, 0.1) !important;
+    color: $danger-color !important;
+    border: 1px solid $danger-color !important;
+    box-shadow: none !important;
+    
+    &:hover,
+    &:focus {
+      background: $danger-color !important;
+      color: #fff !important;
+    }
+  }
+  
+  &.el-button--info {
+    background: rgba(139, 139, 139, 0.1) !important;
+    color: $info-color !important;
+    border: 1px solid $info-color !important;
+    box-shadow: none !important;
+    
+    &:hover,
+    &:focus {
+      background: $info-color !important;
+      color: #fff !important;
+    }
+  }
+}
+
+// 链接按钮优化
+.el-button.is-link {
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  font-weight: 500;
+  transition: all 0.2s ease !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  
+  &:hover,
+  &:focus {
+    background-color: rgba(183, 110, 121, 0.1) !important;
+  }
+  
+  &.el-button--primary {
+    color: $primary-color !important;
+    background: transparent !important;
+    
+    &:hover,
+    &:focus {
+      color: $primary-dark !important;
+      background-color: rgba(183, 110, 121, 0.12) !important;
+    }
+  }
+  
+  &.el-button--success {
+    color: $success-color !important;
+    background: transparent !important;
+    
+    &:hover,
+    &:focus {
+      color: darken($success-color, 10%) !important;
+      background-color: rgba(125, 157, 107, 0.12) !important;
+    }
+  }
+  
+  &.el-button--danger {
+    color: $danger-color !important;
+    background: transparent !important;
+    
+    &:hover,
+    &:focus {
+      color: darken($danger-color, 10%) !important;
+      background-color: rgba(199, 91, 91, 0.12) !important;
+    }
+  }
+  
+  &.el-button--warning {
+    color: $warning-color !important;
+    background: transparent !important;
+    
+    &:hover,
+    &:focus {
+      color: darken($warning-color, 10%) !important;
+      background-color: rgba(212, 163, 90, 0.12) !important;
+    }
+  }
+  
+  &.el-button--info {
+    color: $info-color !important;
+    background: transparent !important;
+    
+    &:hover,
+    &:focus {
+      color: darken($info-color, 15%) !important;
+      background-color: rgba(139, 139, 139, 0.12) !important;
+    }
+  }
+}

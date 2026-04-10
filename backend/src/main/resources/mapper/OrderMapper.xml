@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.dress.rental.mapper.OrderMapper">
+
+    <resultMap id="OrderResultMap" type="com.dress.rental.entity.Order">
+        <id property="id" column="id"/>
+        <result property="orderNo" column="order_no"/>
+        <result property="userId" column="user_id"/>
+        <result property="totalAmount" column="total_amount"/>
+        <result property="paidAmount" column="paid_amount"/>
+        <result property="orderType" column="order_type"/>
+        <result property="status" column="status"/>
+        <result property="receiverName" column="receiver_name"/>
+        <result property="receiverPhone" column="receiver_phone"/>
+        <result property="receiverAddress" column="receiver_address"/>
+        <result property="remark" column="remark"/>
+        <result property="rentalStart" column="rental_start"/>
+        <result property="rentalEnd" column="rental_end"/>
+        <result property="paymentTime" column="payment_time"/>
+        <result property="shipTime" column="ship_time"/>
+        <result property="receiveTime" column="receive_time"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="username" column="username"/>
+    </resultMap>
+
+    <select id="selectOrderPage" resultMap="OrderResultMap">
+        SELECT o.*, u.username
+        FROM dress_order o
+        LEFT JOIN sys_user u ON o.user_id = u.id
+        WHERE o.deleted = 0
+        <if test="userId != null">
+            AND o.user_id = #{userId}
+        </if>
+        <if test="orderNo != null and orderNo != ''">
+            AND o.order_no LIKE CONCAT('%', #{orderNo}, '%')
+        </if>
+        <if test="status != null">
+            AND o.status = #{status}
+        </if>
+        ORDER BY o.create_time DESC
+    </select>
+
+    <select id="selectOrderDetail" resultMap="OrderResultMap">
+        SELECT o.*, u.username
+        FROM dress_order o
+        LEFT JOIN sys_user u ON o.user_id = u.id
+        WHERE o.id = #{id} AND o.deleted = 0
+    </select>
+
+    <select id="countOrders" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM dress_order
+        WHERE deleted = 0
+        <if test="status != null">
+            AND status = #{status}
+        </if>
+        <if test="startTime != null">
+            AND create_time >= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND create_time &lt;= #{endTime}
+        </if>
+    </select>
+
+    <select id="sumSalesAmount" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(paid_amount), 0)
+        FROM dress_order
+        WHERE deleted = 0 AND status IN (1, 2, 3, 4)
+        <if test="startTime != null">
+            AND create_time >= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND create_time &lt;= #{endTime}
+        </if>
+    </select>
+
+    <select id="countOrdersByDate" resultType="java.util.Map">
+        SELECT DATE(create_time) as date, COUNT(*) as count
+        FROM dress_order
+        WHERE deleted = 0
+        <if test="startTime != null">
+            AND create_time >= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND create_time &lt;= #{endTime}
+        </if>
+        GROUP BY DATE(create_time)
+        ORDER BY date
+    </select>
+
+    <select id="sumSalesByDate" resultType="java.util.Map">
+        SELECT DATE(create_time) as date, COALESCE(SUM(paid_amount), 0) as amount
+        FROM dress_order
+        WHERE deleted = 0 AND status IN (1, 2, 3, 4)
+        <if test="startTime != null">
+            AND create_time >= #{startTime}
+        </if>
+        <if test="endTime != null">
+            AND create_time &lt;= #{endTime}
+        </if>
+        GROUP BY DATE(create_time)
+        ORDER BY date
+    </select>
+
+</mapper>
